@@ -1,0 +1,45 @@
+// Simulated data for testing
+const inventoryData = [
+    { id: 1, name: "T-Shirt", quantity: 50, price: 20.00 },
+    { id: 2, name: "Jeans", quantity: 30, price: 45.00 },
+    { id: 3, name: "Sneakers", quantity: 20, price: 60.00 }
+];
+
+const salesData = [
+    { id: 1, item: 1, quantity: 2, date: "2025-04-01" },
+    { id: 2, item: 2, quantity: 1, date: "2025-04-02" },
+    { id: 3, item: 3, quantity: 3, date: "2025-04-03" }
+];
+
+// Display inventory
+function displayInventory() {
+    const list = document.getElementById("inventory-list");
+    list.innerHTML = ""; // Clear previous data
+    inventoryData.forEach(item => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+            <strong>${item.name}</strong><br>
+            Quantity: ${item.quantity}<br>
+            Price: $${item.price.toFixed(2)}
+        `;
+        list.appendChild(li);
+    });
+}
+
+// Display sales
+function displaySales() {
+    const list = document.getElementById("sales-list");
+    list.innerHTML = ""; // Clear previous data
+    salesData.forEach(sale => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+            <strong>Sale #${sale.id}</strong><br>
+            Item: ${inventoryData.find(i => i.id === sale.item).name}<br>
+            Quantity: ${sale.quantity}<br>
+            Date: ${sale.date}
+        `;
+        list.appendChild(li);
+    });
+}
+
+//
